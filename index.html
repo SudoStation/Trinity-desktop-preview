@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trinity Desktop Preview</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div id="desktop" class="desktop" aria-label="Trinity desktop preview">
+    <!-- Default background: flat #003082 (kcontrol/background/bgdefaults.h) -->
+    <div class="wallpaper" role="presentation"></div>
+
+    <!-- Desktop icons: DesktopLinks Home.desktop + System.desktop -->
+    <div class="desktop-icons" id="desktop-icons" aria-label="Desktop icons">
+      <button type="button" class="desk-icon" data-place="home" title="Home">
+        <img src="assets/places/kfm_home.png" alt="" draggable="false" />
+        <span>Home</span>
+      </button>
+      <button type="button" class="desk-icon" data-place="system" title="System">
+        <img src="assets/places/computer.png" alt="" draggable="false" />
+        <span>System</span>
+      </button>
+    </div>
+
+    <!-- ========== K Menu (classic cascading Application Starter) ========== -->
+    <div class="kmenu" id="kmenu" role="menu" aria-label="TDE Menu" hidden>
+      <div class="kmenu-side" aria-hidden="true">
+        <span class="kmenu-side-text">T<br />D<br />E</span>
+      </div>
+      <div class="kmenu-body">
+        <div class="menu-panel" id="kmenu-root">
+          <button type="button" class="menu-item has-sub" data-sub="recent" role="menuitem">
+            <img src="assets/actions/document-open.png" alt="" class="menu-ico" draggable="false" />
+            <span>Recent Documents</span>
+            <span class="menu-arrow">▸</span>
+          </button>
+          <div class="menu-sep" role="separator"></div>
+          <button type="button" class="menu-item has-sub" data-sub="development" role="menuitem">
+            <img src="assets/menu/applications-development.png" alt="" class="menu-ico" draggable="false" />
+            <span>Development</span>
+            <span class="menu-arrow">▸</span>
+          </button>
+          <button type="button" class="menu-item has-sub" data-sub="editors" role="menuitem">
+            <img src="assets/menu/package_editors.png" alt="" class="menu-ico" draggable="false" />
+            <span>Editors</span>
+            <span class="menu-arrow">▸</span>
+          </button>
+          <button type="button" class="menu-item has-sub" data-sub="edutainment" role="menuitem">
+            <img src="assets/menu/package_edutainment.png" alt="" class="menu-ico" draggable="false" />
+            <span>Edutainment</span>
+            <span class="menu-arrow">▸</span>
+          </button>
+          <button type="button" class="menu-item has-sub" data-sub="games" role="menuitem">
+            <img src="assets/menu/applications-games.png" alt="" class="menu-ico" draggable="false" />
+            <span>Games</span>
+            <span class="menu-arrow">▸</span>
+          </button>
+          <button type="button" class="menu-item has-sub" data-sub="graphics" role="menuitem">
+            <img src="assets/menu/applications-graphics.png" alt="" class="menu-ico" draggable="false" />
+            <span>Graphics</span>
+            <span class="menu-arrow">▸</span>
+          </button>
+          <button type="button" class="menu-item has-sub" data-sub="internet" role="menuitem">
+            <img src="assets/menu/applications-internet.png" alt="" class="menu-ico" draggable="false" />
+            <span>Internet</span>
+            <span class="menu-arrow">▸</span>
+          </button>
+          <button type="button" class="menu-item has-sub" data-sub="multimedia" role="menuitem">
+            <img src="assets/menu/applications-multimedia.png" alt="" class="menu-ico" draggable="false" />
+            <span>Multimedia</span>
+            <span class="menu-arrow">▸</span>
+          </button>
+          <button type="button" class="menu-item has-sub" data-sub="office" role="menuitem">
+            <img src="assets/menu/applications-office.png" alt="" class="menu-ico" draggable="false" />
+            <span>Office</span>
+            <span class="menu-arrow">▸</span>
+          </button>
+          <button type="button" class="menu-item has-sub" data-sub="settings" role="menuitem">
+            <img src="assets/menu/package_settings.png" alt="" class="menu-ico" draggable="false" />
+            <span>Settings</span>
+            <span class="menu-arrow">▸</span>
+          </button>
+          <button type="button" class="menu-item has-sub" data-sub="system" role="menuitem">
+            <img src="assets/menu/package_system.png" alt="" class="menu-ico" draggable="false" />
+            <span>System</span>
+            <span class="menu-arrow">▸</span>
+          </button>
+          <button type="button" class="menu-item has-sub" data-sub="toys" role="menuitem">
+            <img src="assets/menu/package_toys.png" alt="" class="menu-ico" draggable="false" />
+            <span>Toys</span>
+            <span class="menu-arrow">▸</span>
+          </button>
+          <button type="button" class="menu-item has-sub" data-sub="utilities" role="menuitem">
+            <img src="assets/menu/applications-utilities.png" alt="" class="menu-ico" draggable="false" />
+            <span>Utilities</span>
+            <span class="menu-arrow">▸</span>
+          </button>
+          <div class="menu-sep" role="separator"></div>
+          <button type="button" class="menu-item" data-action="run" role="menuitem">
+            <img src="assets/actions/system-run.png" alt="" class="menu-ico" draggable="false" />
+            <span>Run Command…</span>
+          </button>
+          <div class="menu-sep" role="separator"></div>
+          <button type="button" class="menu-item" data-action="lock" role="menuitem">
+            <img src="assets/actions/system-lock-screen.png" alt="" class="menu-ico" draggable="false" />
+            <span>Lock Session</span>
+          </button>
+          <button type="button" class="menu-item" data-action="logout" role="menuitem">
+            <img src="assets/actions/system-log-out.png" alt="" class="menu-ico" draggable="false" />
+            <span>Logout…</span>
+          </button>
+        </div>
+        <div class="menu-panel submenu" id="sub-recent" hidden>
+          <button type="button" class="menu-item menu-item-dim" role="menuitem" disabled>
+            <span>No Entries</span>
+          </button>
+        </div>
+        <div class="menu-panel submenu" id="sub-development" hidden></div>
+        <div class="menu-panel submenu" id="sub-editors" hidden></div>
+        <div class="menu-panel submenu" id="sub-edutainment" hidden></div>
+        <div class="menu-panel submenu" id="sub-games" hidden></div>
+        <div class="menu-panel submenu" id="sub-graphics" hidden></div>
+        <div class="menu-panel submenu" id="sub-internet" hidden></div>
+        <div class="menu-panel submenu" id="sub-multimedia" hidden></div>
+        <div class="menu-panel submenu" id="sub-office" hidden></div>
+        <div class="menu-panel submenu" id="sub-settings" hidden></div>
+        <div class="menu-panel submenu" id="sub-system" hidden></div>
+        <div class="menu-panel submenu" id="sub-toys" hidden></div>
+        <div class="menu-panel submenu" id="sub-utilities" hidden></div>
+      </div>
+    </div>
+
+    <!-- ========== Run Command (Alt+F2 / minicli) ========== -->
+    <div class="dialog-backdrop" id="run-dialog" hidden>
+      <div class="twin-window run-window" role="dialog" aria-label="Run Command" aria-modal="true">
+        <div class="twin-titlebar">
+          <span class="twin-title">Run Command</span>
+          <div class="twin-buttons">
+            <button type="button" class="twin-btn twin-close" data-close="run" aria-label="Close" title="Close"></button>
+          </div>
+        </div>
+        <div class="run-body">
+          <p class="run-prompt">Enter the name of the application you want to run or the URL you want to view:</p>
+          <div class="run-row">
+            <img src="assets/status/system-run.png" alt="" class="run-icon" draggable="false" />
+            <input type="text" id="run-input" class="tde-entry run-input" spellcheck="false" autocomplete="off" />
+          </div>
+          <label class="run-check">
+            <input type="checkbox" id="run-terminal" /> Run in terminal window
+          </label>
+          <div class="run-actions">
+            <button type="button" class="tde-btn tde-btn-default" id="run-ok">Run</button>
+            <button type="button" class="tde-btn" id="run-cancel">Cancel</button>
+            <button type="button" class="tde-btn" id="run-options">Options &gt;&gt;</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== Session / Logout (ksmserver-style) ========== -->
+    <div class="dialog-backdrop" id="logout-dialog" hidden>
+      <div class="twin-window logout-window" role="dialog" aria-label="End Session" aria-modal="true">
+        <div class="twin-titlebar">
+          <span class="twin-title" id="logout-title">End Session for user</span>
+          <div class="twin-buttons">
+            <button type="button" class="twin-btn twin-close" data-close="logout" aria-label="Close" title="Close"></button>
+          </div>
+        </div>
+        <div class="logout-body">
+          <p class="logout-msg">What do you want to do next?</p>
+          <div class="logout-actions">
+            <button type="button" class="tde-btn logout-action" data-logout="logout">
+              <img src="assets/actions/system-log-out-32.png" alt="" draggable="false" />
+              <span>Logout</span>
+            </button>
+            <button type="button" class="tde-btn logout-action" data-logout="lock">
+              <img src="assets/actions/system-lock-screen-32.png" alt="" draggable="false" />
+              <span>Lock Session</span>
+            </button>
+            <button type="button" class="tde-btn logout-action" data-logout="reboot">
+              <img src="assets/actions/system-reboot.png" alt="" draggable="false" />
+              <span>Restart Computer</span>
+            </button>
+            <button type="button" class="tde-btn logout-action" data-logout="shutdown">
+              <img src="assets/actions/system-shutdown-32.png" alt="" draggable="false" />
+              <span>Turn Off Computer</span>
+            </button>
+          </div>
+          <div class="logout-footer">
+            <button type="button" class="tde-btn tde-btn-default" id="logout-cancel">Cancel</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== Konqueror (file manager) ========== -->
+    <div class="twin-window konq-window" id="konq-window" role="dialog" aria-label="Konqueror" hidden>
+      <div class="twin-titlebar" id="konq-titlebar">
+        <button type="button" class="twin-menu-btn" title="Window Menu" aria-label="Window Menu">
+          <img src="assets/apps/konqueror.png" alt="" draggable="false" />
+        </button>
+        <span class="twin-title" id="konq-title">Home — Konqueror</span>
+        <div class="twin-buttons">
+          <button type="button" class="twin-btn twin-min" data-win="konq" data-act="min" aria-label="Minimize" title="Minimize"></button>
+          <button type="button" class="twin-btn twin-max" data-win="konq" data-act="max" aria-label="Maximize" title="Maximize"></button>
+          <button type="button" class="twin-btn twin-close" data-win="konq" data-act="close" aria-label="Close" title="Close"></button>
+        </div>
+      </div>
+
+      <div class="konq-menubar" role="menubar">
+        <button type="button" class="konq-menubar-item">File</button>
+        <button type="button" class="konq-menubar-item">Edit</button>
+        <button type="button" class="konq-menubar-item">View</button>
+        <button type="button" class="konq-menubar-item">Go</button>
+        <button type="button" class="konq-menubar-item">Bookmarks</button>
+        <button type="button" class="konq-menubar-item">Tools</button>
+        <button type="button" class="konq-menubar-item">Settings</button>
+        <button type="button" class="konq-menubar-item">Help</button>
+      </div>
+
+      <div class="konq-toolbar">
+        <button type="button" class="konq-tb-btn" id="konq-back" title="Back">
+          <img src="assets/actions/go-previous.png" alt="" draggable="false" />
+        </button>
+        <button type="button" class="konq-tb-btn" id="konq-forward" title="Forward">
+          <img src="assets/actions/go-next.png" alt="" draggable="false" />
+        </button>
+        <button type="button" class="konq-tb-btn" id="konq-up" title="Up">
+          <img src="assets/actions/go-up.png" alt="" draggable="false" />
+        </button>
+        <button type="button" class="konq-tb-btn" id="konq-home" title="Home">
+          <img src="assets/actions/go-home.png" alt="" draggable="false" />
+        </button>
+        <button type="button" class="konq-tb-btn" id="konq-reload" title="Reload">
+          <img src="assets/actions/view-refresh.png" alt="" draggable="false" />
+        </button>
+        <span class="konq-tb-sep"></span>
+        <button type="button" class="konq-tb-btn" id="konq-cut" title="Cut">
+          <img src="assets/actions/edit-cut.png" alt="" draggable="false" />
+        </button>
+        <button type="button" class="konq-tb-btn" id="konq-copy" title="Copy">
+          <img src="assets/actions/edit-copy.png" alt="" draggable="false" />
+        </button>
+        <button type="button" class="konq-tb-btn" id="konq-paste" title="Paste">
+          <img src="assets/actions/edit-paste.png" alt="" draggable="false" />
+        </button>
+        <span class="konq-tb-sep"></span>
+        <button type="button" class="konq-tb-btn active" id="konq-view-icons" title="Icon View" aria-pressed="true">
+          <img src="assets/actions/view-list-icons.png" alt="" draggable="false" />
+        </button>
+        <button type="button" class="konq-tb-btn" id="konq-view-list" title="Detailed List View" aria-pressed="false">
+          <img src="assets/actions/view-list-details.png" alt="" draggable="false" />
+        </button>
+      </div>
+
+      <div class="konq-locationbar">
+        <label class="konq-loc-label" for="konq-location">Location:</label>
+        <input type="text" id="konq-location" class="tde-entry konq-location" spellcheck="false" autocomplete="off" readonly />
+        <button type="button" class="konq-tb-btn" id="konq-go" title="Go">
+          <img src="assets/actions/go-next.png" alt="" draggable="false" />
+        </button>
+      </div>
+
+      <div class="konq-body">
+        <aside class="konq-sidebar" aria-label="Navigation Panel">
+          <div class="konq-side-tabs">
+            <button type="button" class="konq-side-tab active" data-side="places" title="Places">Places</button>
+            <button type="button" class="konq-side-tab" data-side="root" title="Root">Root</button>
+          </div>
+          <div class="konq-side-list" id="konq-sidebar">
+            <!-- filled by JS -->
+          </div>
+        </aside>
+        <div class="konq-main">
+          <div class="konq-content view-icons" id="konq-content" role="list">
+            <!-- items filled by JS -->
+          </div>
+          <footer class="konq-statusbar">
+            <span id="konq-status">0 items</span>
+          </footer>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== Konsole ========== -->
+    <div class="twin-window term-window" id="term-window" role="dialog" aria-label="Konsole" hidden>
+      <div class="twin-titlebar" id="term-titlebar">
+        <button type="button" class="twin-menu-btn" title="Window Menu" aria-label="Window Menu">
+          <img src="assets/apps/utilities-terminal.png" alt="" draggable="false" />
+        </button>
+        <span class="twin-title">Konsole</span>
+        <div class="twin-buttons">
+          <button type="button" class="twin-btn twin-min" data-win="term" data-act="min" aria-label="Minimize" title="Minimize"></button>
+          <button type="button" class="twin-btn twin-max" data-win="term" data-act="max" aria-label="Maximize" title="Maximize"></button>
+          <button type="button" class="twin-btn twin-close" data-win="term" data-act="close" aria-label="Close" title="Close"></button>
+        </div>
+      </div>
+      <div class="term-menubar" role="menubar">
+        <button type="button" class="konq-menubar-item">Session</button>
+        <button type="button" class="konq-menubar-item">Edit</button>
+        <button type="button" class="konq-menubar-item">View</button>
+        <button type="button" class="konq-menubar-item">Bookmarks</button>
+        <button type="button" class="konq-menubar-item">Settings</button>
+        <button type="button" class="konq-menubar-item">Help</button>
+      </div>
+      <div class="term-body">
+        <pre class="term-output" id="term-output">user@trinity:~$ <span class="term-cursor">█</span></pre>
+      </div>
+    </div>
+
+    <!-- ========== Clock calendar (kicker clock applet) ========== -->
+    <div class="clock-popover" id="clock-popover" role="dialog" aria-label="Calendar" hidden>
+      <div class="cal-header" id="cal-header">Monday, 20 July 2026</div>
+      <div class="cal-month-nav">
+        <button type="button" class="cal-nav-btn" id="cal-prev" aria-label="Previous month">‹</button>
+        <span class="cal-month-label" id="cal-month-label">July 2026</span>
+        <button type="button" class="cal-nav-btn" id="cal-next" aria-label="Next month">›</button>
+      </div>
+      <div class="cal-weekdays" aria-hidden="true">
+        <span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span>
+      </div>
+      <div class="cal-grid" id="cal-grid"></div>
+    </div>
+
+    <!-- ========== Volume popup (kmix) ========== -->
+    <div class="volume-popup" id="volume-popup" hidden>
+      <div class="volume-popup-title">Master</div>
+      <div class="volume-popup-row">
+        <img src="assets/status/audio-volume-medium.png" alt="" id="volume-popup-icon" draggable="false" />
+        <input type="range" id="volume-slider" min="0" max="100" value="58" aria-label="Volume" />
+        <span id="volume-label">58%</span>
+      </div>
+    </div>
+
+    <!-- ========== Toast (silent stubs preferred; only used sparingly) ========== -->
+    <div class="toast" id="toast" hidden></div>
+
+    <!-- ========== Kicker panel (defaultContainerConfig) ========== -->
+    <footer class="panel" id="panel" role="toolbar" aria-label="Panel">
+      <div class="panel-left">
+        <!-- K Menu button -->
+        <button type="button" class="kmenu-btn" id="kmenu-btn" aria-expanded="false" aria-controls="kmenu" title="Applications">
+          <img src="assets/status/kmenu.png" alt="" class="kmenu-icon" draggable="false" />
+        </button>
+        <span class="panel-sep"></span>
+        <!-- default-apps: Home + Konqueror browser -->
+        <button type="button" class="panel-launcher" id="home-btn" title="Home" data-place="home">
+          <img src="assets/places/kfm_home.png" alt="" draggable="false" />
+        </button>
+        <button type="button" class="panel-launcher" id="browser-btn" title="Konqueror" data-app="konqueror">
+          <img src="assets/apps/konqueror.png" alt="" draggable="false" />
+        </button>
+        <span class="panel-sep"></span>
+        <!-- minipagerapplet — 4 virtual desktops -->
+        <div class="pager" id="pager" aria-label="Desktop Pager">
+          <button type="button" class="pager-btn active" data-desk="1" title="Desktop 1" aria-label="Desktop 1"><span>1</span></button>
+          <button type="button" class="pager-btn" data-desk="2" title="Desktop 2" aria-label="Desktop 2"><span>2</span></button>
+          <button type="button" class="pager-btn" data-desk="3" title="Desktop 3" aria-label="Desktop 3"><span>3</span></button>
+          <button type="button" class="pager-btn" data-desk="4" title="Desktop 4" aria-label="Desktop 4"><span>4</span></button>
+        </div>
+        <span class="panel-sep"></span>
+        <!-- taskbarapplet -->
+        <div class="taskbar" id="taskbar" aria-label="Taskbar">
+          <!-- filled by JS -->
+        </div>
+      </div>
+      <div class="panel-right">
+        <!-- systemtrayapplet -->
+        <div class="panel-tray" aria-label="System Tray">
+          <button type="button" class="panel-applet" id="klipper-btn" title="Klipper - Clipboard Tool">
+            <img src="assets/apps/klipper.png" alt="" draggable="false" />
+          </button>
+          <button type="button" class="panel-applet" id="volume-btn" title="KMix - Sound Mixer" aria-expanded="false">
+            <img src="assets/status/audio-volume-medium.png" alt="" id="volume-icon" draggable="false" />
+          </button>
+          <button type="button" class="panel-applet" id="net-btn" title="Network: eth0 - Connected">
+            <img src="assets/status/network-wired.png" alt="" draggable="false" />
+          </button>
+        </div>
+        <!-- clockapplet -->
+        <button type="button" class="panel-clock" id="clock-btn" title="Clock" aria-expanded="false" aria-controls="clock-popover">
+          <span id="clock-text">14:32</span>
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
